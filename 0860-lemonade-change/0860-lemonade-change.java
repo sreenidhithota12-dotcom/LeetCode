@@ -1,27 +1,28 @@
 class Solution {
     public boolean lemonadeChange(int[] bills) {
-        int ch[]= new int[3];
+        
         //[5,10,20]
         int curr=0;
+        int five=0;
+        int ten=0;
         for(int x:bills){
             if(x==5) {
-                ch[0]++;
+                five++;
             }
             else if(x==10){
-                if(ch[0]==0) return false;
-                ch[0]--;
-                ch[1]++;
+                if(five==0) return false;
+                five--;
+                ten++;
             }
             else{
-                if(ch[0] >=1 && ch[1]>=1){
-                    ch[0]--;
-                    ch[1]--;
+                if(five >=1 && ten>=1){
+                    five--;
+                    ten--;
                 }
-                else if(ch[0]>=3){
-                    ch[0]-=3;
+                else if(five>=3){
+                    five-=3;
                 }
                 else return false;
-                ch[2]++;
             }
         }
         return true;
