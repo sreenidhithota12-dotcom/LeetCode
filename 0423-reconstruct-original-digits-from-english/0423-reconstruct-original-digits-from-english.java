@@ -17,7 +17,8 @@ class Solution {
         ans[9]=f[8]-ans[5]-ans[6]-ans[8];
         StringBuilder sb = new StringBuilder();
         for(int i=0;i<10;i++){
-            sb.append(String.valueOf(i).repeat(ans[i]));
+            for(int j=0;j<ans[i];j++)
+                sb.append(i);
         }
         return sb.toString();
     }
