@@ -4,12 +4,12 @@ class Solution {
         for(String str:arr) {
             map.put(str, map.getOrDefault(str, 0) + 1);
         }
-        int i=1;
         for(String str:arr){
             if(map.get(str)==1){
-                if(i==k)
+                k--;
+                if(k==0)
                 return str;
-                else i++;
+                
             }
         }
         return "";
